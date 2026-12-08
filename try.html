@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Try Rukko free · sandbox</title>
+<link rel="icon" href="icons/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="server/app.css">
+<script src="server/theme.js"></script>
+</head>
+<body>
+<header><a class="mark" href="index.html"><img src="icons/logo.svg" alt="" width="30" height="30">rukko</a><a href="guide.html">Guide</a></header>
+<main>
+  <div class="title"><h1>Try it yourself</h1><span class="tag test">Sandbox: no money, no sign-up</span></div>
+  <p class="muted">Everything stays in this browser. Use made-up names.</p>
+
+  <section class="stats">
+    <div class="card"><small>Fees skipped by pauses</small><strong id="saved"></strong></div>
+    <div class="card"><small>Today in the sandbox</small><strong id="today"></strong></div>
+    <div class="card"><small>Move time forward</small><div class="row"><button type="button" data-days="1">1 day</button><button type="button" data-days="7">1 week</button><button type="button" data-days="30">30 days</button></div></div>
+  </section>
+
+  <section class="card"><h2>1. Add a member (you are the owner)</h2>
+    <form class="row" id="add">
+      <label>Name<input name="name" required maxlength="40" value="Asha"></label>
+      <label>Amount ₹<input type="number" name="amount" required min="1" max="100000" value="1499"></label>
+      <label>Billing day<input type="number" name="day" required min="1" max="31" value="5"></label>
+      <label>Paid by<select name="rail"><option value="upi">UPI</option><option value="card">Card</option><option value="enach">eNACH</option></select></label>
+      <button>Add member</button>
+    </form></section>
+
+  <section class="card"><h2>2. Book a pause (you are the member)</h2>
+    <form class="row" id="pause">
+      <label>Member<select name="member" required></select></label>
+      <label>From<input type="date" name="from" required></label>
+      <label>Until<input type="date" name="to" required></label>
+      <button>Pause plan</button>
+    </form>
+    <p id="msg" role="status"></p></section>
+
+  <section class="card"><h2>3. Move time and watch</h2>
+    <div class="scroll"><table><thead><tr><th>Member</th><th>Dates</th><th>Skipped</th><th>Status</th></tr></thead><tbody id="list"></tbody></table></div>
+    <h2>What happened</h2><ul id="log"></ul></section>
+
+  <button type="button" class="ghost" id="reset">Start over</button>
+  <noscript><p class="error">The sandbox needs JavaScript.</p></noscript>
+</main>
+<script type="module" src="try.js"></script>
+</body>
+</html>

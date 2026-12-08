@@ -1,0 +1,7 @@
+node_modules/
+.taste-skill/
+.directory
+.claude/
+data/
+.env
+site/

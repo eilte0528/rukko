@@ -1,0 +1,9 @@
+node_modules
+site
+data
+.env
+.env*.local
+.vercel
+test
+docs
+desktop

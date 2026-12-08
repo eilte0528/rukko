@@ -1,0 +1,17 @@
+# Render blueprint. The persistent disk needs a paid instance.
+services:
+  - type: web
+    name: rukko
+    runtime: docker
+    plan: starter
+    region: singapore
+    healthCheckPath: /login
+    disk:
+      name: data
+      mountPath: /data
+      sizeGB: 1
+    envVars:
+      - key: APP_SECRET
+        generateValue: true
+      - key: SIGNUP_CODE
+        generateValue: true

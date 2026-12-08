@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rukko: pause an auto-debit, keep the mandate</title>
+<meta name="description" content="Date-bounded pauses for UPI AutoPay, card e-mandates and eNACH, with automatic resume.">
+<meta property="og:title" content="Rukko: pause the debit, keep the mandate">
+<meta property="og:description" content="Date-bounded pauses for recurring payments, with automatic resume.">
+<meta property="og:image" content="docs/screenshot.png">
+<link rel="icon" href="icons/logo.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#08173a">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap">
+<link rel="stylesheet" href="styles.css">
+<script src="server/theme.js"></script>
+</head>
+<body>
+<a class="skiplink" href="#main">Skip to content</a>
+<header class="nav">
+  <a class="mark" href="#main"><img src="icons/logo.svg" alt="" width="34" height="34">rukko</a>
+  <nav><a href="#how">How it works</a><a href="#try">Try a sentence</a><a href="#faq">Questions</a><a href="guide.html">Guide</a><a href="try.html">Try free</a><button type="button" id="install" hidden>Install app</button></nav>
+</header>
+<p class="ios-hint" id="ios-hint" hidden>To install: tap Share, then “Add to Home Screen”.</p>
+
+<main id="main">
+<section class="hero">
+  <div class="hero-copy">
+    <h1>Pause the debit.<br><em>Keep the mandate.</em></h1>
+    <p>Rukko skips auto-debits between two dates, then resumes them by itself. No cancelling, no signing up again.</p>
+    <div class="cta"><a class="btn" href="#stage">Pause a sample plan</a><a class="btn ghost" href="#how">How it works</a></div>
+    <ul class="chips" aria-label="Payment methods covered"><li>UPI AutoPay</li><li>Card e-mandate</li><li>eNACH</li></ul>
+  </div>
+  <div class="stage" id="stage">
+    <form class="panel" data-ui id="console">
+      <div class="panel-head">
+        <span class="avatar" aria-hidden="true">IY</span>
+        <div><strong>Iron Yard Gym</strong><small>Monthly mandate, 5th of each month</small></div>
+        <b class="price">₹1,499<small>per month</small></b>
+      </div>
+      <fieldset class="seg"><legend>Paid by</legend>
+        <label><input type="radio" name="rail" value="upi" checked><span>UPI</span></label>
+        <label><input type="radio" name="rail" value="card"><span>Card</span></label>
+        <label><input type="radio" name="rail" value="enach"><span>eNACH</span></label>
+        <label><input type="radio" name="rail" value="si"><span>Bank SI</span></label>
+      </fieldset>
+      <div class="dates">
+        <label>Pause from<input type="date" name="from" required></label>
+        <label>Until<input type="date" name="to" required></label>
+      </div>
+      <output id="result" aria-live="polite"></output>
+      <noscript><p>This demo needs JavaScript. The engine is in src/engine.js.</p></noscript>
+    </form>
+  </div>
+</section>
+
+<section class="how" id="how">
+  <div class="how-text">
+    <h2 id="clause" aria-live="polite"></h2>
+    <p id="detail"></p>
+  </div>
+  <div class="how-ui"><div class="panel" data-ui id="step-ui"></div></div>
+  <div class="how-range">
+    <input type="range" id="step" min="0" max="3" value="0" aria-label="Stage of a pause">
+    <div class="stops" aria-hidden="true"><span>Request</span><span>Check</span><span>Hold</span><span>Resume</span></div>
+  </div>
+</section>
+
+<section class="try" id="try">
+  <h2>Say when you’re away</h2>
+  <input id="phrase" data-ui value="10 jan to 9 mar" aria-label="Describe the pause" autocomplete="off" spellcheck="false">
+  <div id="answer" aria-live="polite"></div>
+  <div class="examples">
+    <button type="button">skip january</button>
+    <button type="button">away 6 weeks from 2 feb</button>
+    <button type="button">20 dec to 15 jan</button>
+  </div>
+</section>
+
+<section class="faq" id="faq">
+  <h2>Fair questions</h2>
+  <div>
+    <details name="q" open><summary>Doesn’t UPI already have pause?</summary><p>Yes. UPI apps can pause a mandate. Cards and eNACH have no equally common switch, and merchants still need one way to handle dates across all of them. That is the gap this fills.</p></details>
+    <details name="q"><summary>How is a card paused, then?</summary><p>The merchant starts each charge, so a pause means not starting it. The mandate stays registered and nobody signs up again.</p></details>
+    <details name="q"><summary>Why not bank standing instructions?</summary><p>The bank runs them on the payer’s order. A merchant cannot hold one back, so Rukko says so and does not pretend.</p></details>
+    <details name="q"><summary>What if a debit is due tomorrow?</summary><p>It may already be committed. Rukko marks it as locked and does not count it as money saved.</p></details>
+    <details name="q"><summary>How long can a pause last?</summary><p>90 days by default. Change MAX_PAUSE_DAYS to match your own policy.</p></details>
+    <details name="q"><summary>Does this move real money?</summary><p>No. It is a planning engine and a demo. It calls no bank and no payment gateway.</p></details>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="tile"><p>A reference build for one of Razorpay’s listed itches. Not affiliated with Razorpay or NPCI.</p></div>
+  <div class="tile"><a href="#how">How it works</a><a href="#try">Try a sentence</a><a href="#faq">Questions</a></div>
+  <div class="tile name"><img src="icons/logo.svg" alt="" width="34" height="34">rukko</div>
+  <a class="tile go" href="#stage">Pause the sample plan <span aria-hidden="true">↑</span></a>
+</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>

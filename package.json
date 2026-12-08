@@ -1,0 +1,21 @@
+{
+  "name": "rukko",
+  "version": "0.1.0",
+  "description": "Pause an auto-debit for a while without cancelling the mandate.",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "start": "node server/index.js",
+    "demo": "python3 -m http.server 4173",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "dependencies": {
+    "pg": "^8.23.1"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.2"
+  }
+}

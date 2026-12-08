@@ -1,0 +1,9 @@
+{
+  "framework": null,
+  "outputDirectory": "public",
+  "regions": ["sin1"],
+  "build": { "env": { "NODEJS_HELPERS": "0" } },
+  "functions": { "api/index.js": { "includeFiles": "{server/**,src/**,icons/**,guide.html,try.html,try.js}" } },
+  "rewrites": [{ "source": "/(.*)", "destination": "/api/index" }],
+  "crons": [{ "path": "/cron", "schedule": "30 0 * * *" }]
+}
